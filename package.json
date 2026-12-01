@@ -1,0 +1,35 @@
+{
+  "name": "cypress-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "jest",
+    "prepare": "husky",
+    "lint": "eslint .",
+    "format": "prettier --write \"lessons/**/home-work/**/*.js\"",
+    "format:check": "prettier --check \"lessons/**/home-work/**/*.js\"",
+    "test:e2e": "cypress run --e2e",
+    "cypress:open": "cypress open --e2e",
+    "test:jest": "jest --config jest.config.cjs"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "chalk": "^6.0.1",
+    "cypress": "^16.4.0",
+    "jest": "^30.5.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@types/jest": "^30.0.0",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "jest-html-reporter": "^4.4.3",
+    "prettier": "^3.10.0"
+  },
+  "allowScripts": {
+    "cypress@16.4.0": true
+  }
+}
