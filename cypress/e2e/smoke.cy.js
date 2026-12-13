@@ -6,9 +6,7 @@ describe("Cypress Kitchen Sink demo", () => {
       .should("have.class", "example")
       .and("have.attr", "data-test-id", "test-example");
 
-    cy.get(".query-list")
-      .contains("bananas")
-      .should("have.class", "third");
+    cy.get(".query-list").contains("bananas").should("have.class", "third");
   });
 
   it("types into an email field and checks its value", () => {
@@ -23,9 +21,7 @@ describe("Cypress Kitchen Sink demo", () => {
   it("selects an option from a dropdown", () => {
     cy.visit("https://example.cypress.io/commands/actions");
 
-    cy.get(".action-select")
-      .select("apples")
-      .should("have.value", "fr-apples");
+    cy.get(".action-select").select("apples").should("have.value", "fr-apples");
   });
 
   it("checks a checkbox", () => {
