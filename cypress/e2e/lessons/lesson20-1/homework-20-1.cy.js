@@ -41,7 +41,7 @@ describe("Registration form", () => {
 
     cy.get("#signupName")
       .clear()
-      .type("Іван")
+      .type("Тарас")
       .blur()
       .should("have.class", "ng-invalid");
 
@@ -67,7 +67,7 @@ describe("Registration form", () => {
 
     cy.get("#signupLastName")
       .clear()
-      .type("Тест")
+      .type("Тарас")
       .blur()
       .should("have.class", "ng-invalid");
 
@@ -88,7 +88,9 @@ describe("Registration form", () => {
 
     cy.get("#signupEmail")
       .clear()
-      .type(`valera.${Date.now()}@example.com`)
+      .type(
+        `valera.${Date.now()}@example.com`,
+      )
       .blur()
       .should("have.class", "ng-valid");
   });
@@ -97,10 +99,10 @@ describe("Registration form", () => {
     cy.get("#signupPassword").clear().blur().should("have.class", "ng-invalid");
     cy.get("#signupPassword")
       .clear()
+
       .type("Abc123")
       .blur()
       .should("have.class", "ng-invalid");
-
     cy.get("#signupPassword")
       .clear()
       .type("Abcdefghijklmn12")
@@ -153,7 +155,9 @@ describe("Registration form", () => {
   });
 
   it("does not enable registration for incomplete or invalid data", () => {
-    fillValidData(`valera.invalid.${Date.now()}@example.com`);
+    fillValidData(
+      `valera.invalid.${Date.now()}@example.com`,
+    );
 
     cy.get("#signupEmail").clear().type("invalid-email").blur();
 
