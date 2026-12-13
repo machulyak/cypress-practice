@@ -20,8 +20,10 @@ describe("Registration form", () => {
     cy.get("#signupName").clear().type("Valera");
     cy.get("#signupLastName").clear().type("Harley");
     cy.get("#signupEmail").clear().type(email);
-    cy.get("#signupPassword").clear().type("Qwerty123@");
-    cy.get("#signupRepeatPassword").clear().type("Qwerty123@");
+    cy.get("#signupPassword").clear().type("Qwerty123@", { sensitive: true });
+    cy.get("#signupRepeatPassword")
+      .clear()
+      .type("Qwerty123@", { sensitive: true });
   };
 
   it("validates empty name, wrong format and length", () => {
@@ -88,9 +90,7 @@ describe("Registration form", () => {
 
     cy.get("#signupEmail")
       .clear()
-      .type(
-        `valera.${Date.now()}@example.com`,
-      )
+      .type(`valera.${Date.now()}@example.com`)
       .blur()
       .should("have.class", "ng-valid");
   });
@@ -100,40 +100,40 @@ describe("Registration form", () => {
     cy.get("#signupPassword")
       .clear()
 
-      .type("Abc123")
+      .type("Abc123", { sensitive: true })
       .blur()
       .should("have.class", "ng-invalid");
     cy.get("#signupPassword")
       .clear()
-      .type("Abcdefghijklmn12")
-      .blur()
-      .should("have.class", "ng-invalid");
-
-    cy.get("#signupPassword")
-      .clear()
-      .type("abcdefg1")
-      .blur()
-      .should("have.class", "ng-invalid");
-    cy.get("#signupPassword")
-      .clear()
-      .type("ABCDEFG1")
-      .blur()
-      .should("have.class", "ng-invalid");
-    cy.get("#signupPassword")
-      .clear()
-      .type("Abcdefgh")
+      .type("Abcdefghijklmn12", { sensitive: true })
       .blur()
       .should("have.class", "ng-invalid");
 
     cy.get("#signupPassword")
       .clear()
-      .type("Qwerty123@")
+      .type("abcdefg1", { sensitive: true })
+      .blur()
+      .should("have.class", "ng-invalid");
+    cy.get("#signupPassword")
+      .clear()
+      .type("ABCDEFG1", { sensitive: true })
+      .blur()
+      .should("have.class", "ng-invalid");
+    cy.get("#signupPassword")
+      .clear()
+      .type("Abcdefgh", { sensitive: true })
+      .blur()
+      .should("have.class", "ng-invalid");
+
+    cy.get("#signupPassword")
+      .clear()
+      .type("Qwerty123@", { sensitive: true })
       .blur()
       .should("have.class", "ng-valid");
   });
 
   it("requires the repeated password to match", () => {
-    cy.get("#signupPassword").clear().type("Qwerty123@");
+    cy.get("#signupPassword").clear().type("Qwerty123@", { sensitive: true });
 
     cy.get("#signupRepeatPassword")
       .clear()
@@ -142,22 +142,20 @@ describe("Registration form", () => {
 
     cy.get("#signupRepeatPassword")
       .clear()
-      .type("Abcdefg2")
+      .type("Abcdefg2", { sensitive: true })
       .blur()
       .should("have.class", "is-invalid");
 
     cy.get("#signupRepeatPassword")
       .clear()
-      .type("Qwerty123@")
+      .type("Qwerty123@", { sensitive: true })
       .blur()
       .should("have.class", "ng-valid")
       .and("not.have.class", "is-invalid");
   });
 
   it("does not enable registration for incomplete or invalid data", () => {
-    fillValidData(
-      `valera.invalid.${Date.now()}@example.com`,
-    );
+    fillValidData(`valera.invalid.${Date.now()}@example.com`);
 
     cy.get("#signupEmail").clear().type("invalid-email").blur();
 
