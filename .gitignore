@@ -5,4 +5,9 @@ npm-debug.log*
 /cypress/videos/
 /cypress/screenshots/
 /cypress/downloads/
+/cypress/reports/
 /cypress.env.json
+
+# Local Cypress environment configs (may contain credentials)
+/cypress.config.envUat.js
+/cypress.config.envDev.js
