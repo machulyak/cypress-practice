@@ -10,7 +10,11 @@
     "format": "prettier --write \"lessons/**/home-work/**/*.js\"",
     "format:check": "prettier --check \"lessons/**/home-work/**/*.js\"",
     "test:e2e": "cypress run --e2e",
+    "test:e2e:uat": "cypress run --e2e --config-file cypress.config.envUat.js",
+    "test:e2e:dev": "cypress run --e2e --config-file cypress.config.envDev.js",
     "cypress:open": "cypress open --e2e",
+    "cypress:open:uat": "cypress open --e2e --config-file cypress.config.envUat.js",
+    "cypress:open:dev": "cypress open --e2e --config-file cypress.config.envDev.js",
     "test:jest": "jest --config jest.config.cjs"
   },
   "dependencies": {
@@ -27,6 +31,7 @@
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "jest-html-reporter": "^4.4.3",
+    "mochawesome": "^8.1.1",
     "prettier": "^3.10.0"
   },
   "allowScripts": {
